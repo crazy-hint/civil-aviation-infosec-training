@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>筑牢民航信息安全防线 · 全员信息安全意识科普</title>
+<meta name="description" content="民航信息安全全员培训：认知、风险、实操、应急、长效五篇，一次读完。">
+<style>
+:root{
+  --navy:#0A2540; --navy2:#123A5E; --sky:#00A3E0; --amber:#F2A900;
+  --gray:#5A6B7C; --line:#DCE4EC; --paper:#F4F7FA; --ink:#1B2733;
+  --radius:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"SimHei","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+/* ---------- 顶部条 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;background:rgba(10,37,64,.96);
+  color:#fff;backdrop-filter:blur(8px);
+}
+.topbar .in{max-width:900px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.04em}
+.topbar .brand{font-weight:700}
+.topbar .sep{flex:1}
+.topbar .pg{font-variant-numeric:tabular-nums;color:#9FC6E4}
+.topbar button{
+  border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;
+  font-family:inherit;font-size:12px;padding:4px 10px;border-radius:99px;cursor:pointer
+}
+.progress{height:2px;background:rgba(255,255,255,.15)}
+.progress i{display:block;height:100%;width:0;background:var(--amber);transition:width .15s linear}
+/* ---------- 版面 ---------- */
+main{max-width:900px;margin:0 auto;padding:0 0 60px}
+section{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  margin:18px 16px;padding:30px 28px 26px;position:relative;overflow:hidden;
+  scroll-margin-top:64px;
+}
+section::before{
+  content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--navy);
+}
+section.alt::before{background:var(--amber)}
+kicker,.kick{
+  display:block;font-size:12px;letter-spacing:.18em;color:var(--sky);
+  font-weight:700;margin-bottom:8px
+}
+h2{font-size:clamp(20px,5.2vw,27px);line-height:1.35;margin:0 0 6px;letter-spacing:.01em}
+.lead{color:var(--gray);font-size:15px;margin:6px 0 20px}
+h3{font-size:16px;margin:0 0 4px}
+p{margin:0}
+.small{font-size:13px;color:var(--gray)}
+/* ---------- 卡片网格 ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid1{display:grid;gap:12px}
+@media(max-width:620px){.grid2{grid-template-columns:1fr}}
+.card{
+  border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px;
+  background:#fff;position:relative
+}
+.card .num{
+  font:700 13px/1 ui-monospace,monospace;color:var(--navy);
+  background:var(--paper);border-radius:6px;padding:5px 7px;display:inline-block;margin-bottom:10px
+}
+.card h3{color:var(--navy)}
+.card p{font-size:14px;color:#3C4A57;margin-top:6px}
+.card.accent{border-color:#F6D99B;background:#FFFCF4}
+/* ---------- 结论条 ---------- */
+.takeaway{
+  margin-top:18px;border-left:4px solid var(--amber);background:#FFFBF0;
+  padding:14px 16px;border-radius:0 10px 10px 0;font-size:15px
+}
+.takeaway b{color:var(--navy)}
+/* ---------- 大数字 ---------- */
+.stat{display:flex;align-items:baseline;gap:14px;margin:18px 0 4px}
+.stat b{font-size:clamp(40px,12vw,64px);line-height:1;color:var(--navy);letter-spacing:-.02em}
+.stat span{font-size:15px;color:var(--gray)}
+/* ---------- 行式列表 ---------- */
+.rows{display:grid;gap:0;border-top:1px solid var(--line)}
+.row{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .n{
+  flex:0 0 34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;
+  font:700 12px/34px ui-monospace,monospace;text-align:center
+}
+.row h3{font-size:15.5px;margin:0 0 2px}
+.row p{font-size:14px;color:#3C4A57}
+/* ---------- 十不准 ---------- */
+.bans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:620px){.bans{grid-template-columns:1fr}}
+.ban{
+  display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);
+  border-radius:10px;padding:11px 13px;font-size:14px
+}
+.ban i{
+  flex:0 0 22px;height:22px;border-radius:6px;background:#FDECEC;color:#C0392B;
+  font:700 11px/22px ui-monospace,monospace;text-align:center;font-style:normal
+}
+/* ---------- CIA ---------- */
+.cia{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:620px){.cia{grid-template-columns:1fr}}
+.cia .card{text-align:left}
+.cia .letter{
+  font:700 28px/1 Arial;color:var(--amber);background:var(--navy);
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:10px
+}
+/* ---------- 对照表 ---------- */
+.pairs{display:grid;gap:12px}
+.pair{border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+.pair .wrong{background:#FDF3F3;color:#8C2F2A;padding:12px 14px;display:flex;gap:10px}
+.pair .right{background:#F2FAF5;color:#1F5B3C;padding:12px 14px;display:flex;gap:10px}
+.pair .wrong::before{content:"误区";flex:0 0 auto;font-weight:700;opacity:.75}
+.pair .right::before{content:"正解";flex:0 0 auto;font-weight:700;opacity:.75}
+/* ---------- 流程 ---------- */
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.flow span{
+  font-size:13px;background:var(--navy);color:#fff;border-radius:99px;padding:6px 13px
+}
+.flow span:nth-child(even){background:var(--navy2)}
+/* ---------- 标签 ---------- */
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{
+  font-size:13px;border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--navy)
+}
+/* ---------- 封面 ---------- */
+.cover{background:linear-gradient(160deg,#0A2540 0%,#123A5E 62%,#0A2540 100%);color:#fff;border:0}
+.cover::before{display:none}
+.cover .kick{color:var(--amber)}
+.cover h1{
+  font-size:clamp(26px,7vw,40px);line-height:1.25;margin:14px 0 12px;letter-spacing:.01em;
+  word-break:break-all
+}
+.cover .sub{color:#C9DCEC;font-size:16px}
+.cover .chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.cover .chips span{
+  border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:7px 15px;font-size:14px
+}
+.cover .meta{font-size:12.5px;color:#8FB0CB;border-top:1px solid rgba(255,255,255,.2);padding-top:14px}
+/* ---------- 目录 ---------- */
+.toc{display:grid;gap:2px;margin-top:6px}
+.toc a{
+  display:flex;gap:16px;align-items:baseline;text-decoration:none;color:inherit;
+  padding:14px 4px;border-bottom:1px solid var(--line)
+}
+.toc b{font:700 15px/1 ui-monospace,monospace;color:var(--sky);flex:0 0 26px}
+.toc .t{font-weight:700;font-size:15.5px}
+.toc .d{display:block;font-size:13px;color:var(--gray);font-weight:400}
+/* ---------- 结尾 ---------- */
+.ending{background:var(--navy);color:#fff;border:0}
+.ending::before{display:none}
+.ending h2{font-size:clamp(24px,6.4vw,34px)}
+.ending .lead{color:#BBD3E6}
+.ending .takeaway{background:rgba(255,255,255,.07);border-color:var(--amber);color:#EAF2F9}
+.ending .takeaway b{color:#fff}
+.ending .claim{margin-top:24px;font-size:13px;letter-spacing:.2em;color:var(--amber)}
+/* ---------- 目录抽屉 ---------- */
+.drawer{
+  position:fixed;inset:0;z-index:80;background:rgba(10,37,64,.55);
+  display:none;align-items:flex-end
+}
+.drawer.on{display:flex}
+.drawer .panel{
+  background:#fff;width:100%;max-height:75vh;overflow:auto;
+  border-radius:18px 18px 0 0;padding:20px 22px 28px
+}
+.drawer h4{margin:0 0 10px;font-size:14px;letter-spacing:.14em;color:var(--gray)}
+.drawer a{
+  display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);
+  color:inherit;text-decoration:none;font-size:15px
+}
+.drawer a b{color:var(--sky);font:700 13px/1.6 ui-monospace,monospace}
+footer.note{text-align:center;font-size:12px;color:#8B9AA7;padding:26px 16px 0}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="in">
+    <span class="brand">民航信息安全 · 全员培训</span>
+    <span class="sep"></span>
+    <span class="pg" id="pg">01 / 20</span>
+    <button type="button" id="tocBtn">目录</button>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+</div>
+
+<main id="deck">
+
+<section class="cover" id="s1">
+  <span class="kick">运行 · 数据 · 旅客</span>
+  <h1>筑牢民航信息安全防线</h1>
+  <p class="sub">民航信息安全 · 全员必修课<br>全员信息安全意识科普</p>
+  <div class="chips"><span>守数据底线</span><span>护运行安全</span><span>保旅客权益</span></div>
+  <p class="meta">内部培训资料 · 请勿外传　｜　主讲：信息安全办公室</p>
+</section>
+
+<section id="s2">
+  <span class="kick">全篇导航</span>
+  <h2>目录</h2>
+  <p class="lead">五篇不是并列的五个话题，而是一条必须走完的路。</p>
+  <div class="toc">
+    <a href="#s3"><b>01</b><span><span class="t">认知篇　民航信息安全的核心定位</span><span class="d">为什么高敏感 · 保护什么 · 判断标尺 · 合规底线</span></span></a>
+    <a href="#s7"><b>02</b><span><span class="t">风险篇　全业务场景安全隐患盘点</span><span class="d">三大源头 · 钓鱼 · 终端 · 旅客数据 · 生产系统 · 供应链</span></span></a>
+    <a href="#s13"><b>03</b><span><span class="t">实操篇　分岗位防护落地指南</span><span class="d">十不准 · 三类岗位清单 · 账号数据邮件技能</span></span></a>
+    <a href="#s18"><b>04</b><span><span class="t">应急篇　事件处置与上报闭环</span><span class="d">一分钟止损 · 立即上报 · 研判处置 · 溯源复盘</span></span></a>
+    <a href="#s19"><b>05</b><span><span class="t">长效篇　构建全员安全防线</span><span class="d">误区澄清 · 核心理念 · 行动倡议</span></span></a>
+  </div>
+  <div class="flow"><span>建立共识</span><span>识别风险</span><span>动手操作</span><span>应急处置</span><span>长期责任</span></div>
+</section>
+
+<section id="s3">
+  <span class="kick">认知篇 01</span>
+  <h2>为什么民航是信息安全高敏感行业</h2>
+  <p class="lead">为什么这件事与我们有关</p>
+  <div class="grid2">
+    <div class="card"><span class="num">01</span><h3>强信息化属性</h3><p>票务、值机、安检、空管、机务、调度全流程依赖信息系统，系统中断直接影响航班运行。</p></div>
+    <div class="card"><span class="num">02</span><h3>高价值数据聚集</h3><p>承载亿级旅客隐私、航班运行数据、空管指挥核心信息，是网络攻击的重点目标。</p></div>
+    <div class="card"><span class="num">03</span><h3>风险传导性极强</h3><p>一次事件可从系统故障升级为航班大面积延误、威胁飞行安全、旅客权益受损。</p></div>
+    <div class="card"><span class="num">04</span><h3>认知纠偏</h3><p>不是 IT 部门的专属工作，每个岗位都是安全链路的关键一环。</p></div>
+  </div>
+  <div class="takeaway"><b>结论：</b>信息安全事件不是技术故障，而是随时可能演变为运行安全事故的运营风险。</div>
+</section>
+
+<section id="s4" class="alt">
+  <span class="kick">认知篇 02</span>
+  <h2>我们到底要保护什么</h2>
+  <p class="lead">核心保护对象：民航四类核心信息资产</p>
+  <div class="grid2">
+    <div class="card"><span class="num">01</span><h3>运行生产资产</h3><p>空管自动化系统、航班调度数据、飞机适航维修记录、机场机位与跑道调度方案、航空安保预案。</p></div>
+    <div class="card"><span class="num">02</span><h3>旅客数据资产</h3><p>身份证与护照信息、行程记录、行李信息、特殊旅客数据、支付交易信息。</p></div>
+    <div class="card"><span class="num">03</span><h3>内部管理资产</h3><p>航线经营数据、员工人事信息、系统权限清单、涉密会议文件、财务核心数据。</p></div>
+    <div class="card"><span class="num">04</span><h3>关键系统资产</h3><p>离港系统 DCS、订座系统、安检信息系统、机务维修系统、机场协同运行系统。</p></div>
+  </div>
+</section>
+
+<section id="s5">
+  <span class="kick">认知篇 03</span>
+  <h2>安全判断标尺：信息安全 CIA 三要素</h2>
+  <p class="lead">判断任何一次操作，先问三个问题：会不会被不该看到的人看到？会不会让数据失真？会不会让系统停摆？</p>
+  <div class="cia">
+    <div class="card"><div class="letter">C</div><h3>保密性</h3><p>旅客隐私、安保方案、涉密运行数据，仅授权人员可访问，禁止无关人员查看、拷贝、外传。</p></div>
+    <div class="card"><div class="letter">I</div><h3>完整性</h3><p>维修记录、安检结果、航班时刻不可被未授权篡改、损毁、伪造，保证数据真实准确。</p></div>
+    <div class="card"><div class="letter">A</div><h3>可用性</h3><p>值机、安检、空管等核心系统持续稳定，遇攻击或故障可快速恢复，不中断核心生产。</p></div>
+  </div>
+  <div class="takeaway"><b>核心结论：</b>任意一个要素被破坏，都可能引发一起运行安全事件。</div>
+</section>
+
+<section id="s6" class="alt">
+  <span class="kick">认知篇 04</span>
+  <h2>必须遵守的法规与行业规章</h2>
+  <p class="lead">合规底线</p>
+  <div class="grid2">
+    <div class="card"><h3>国家法律</h3><p>《网络安全法》《数据安全法》《个人信息保护法》《关键信息基础设施安全保护条例》——上述法律构成民航数据与系统的上位约束。</p></div>
+    <div class="card"><h3>行业规范</h3><p>《民用航空网络安全管理规定》（CCAR-337）、民航网络安全等级保护实施细则、民航数据分类分级管理办法。</p></div>
+  </div>
+  <div class="takeaway">法规是外部约束；真正的风险，多数来自日常操作漏洞。</div>
+  <div class="grid1" style="margin-top:16px">
+    <div class="card accent"><h3>越线之后 · 责任后果</h3><p>违规导致系统瘫痪、数据泄露、关键设施被攻击：行政处罚、民事赔偿；情节严重，追究刑事责任。</p><p class="small" style="margin-top:8px">责任到岗位、到个人，不因「不知情」而免除。依据 2025 年现行有效文件。</p></div>
+  </div>
+</section>
+
+<section id="s7">
+  <span class="kick">风险篇 01</span>
+  <h2>民航信息安全三大风险源头</h2>
+  <p class="lead">风险从哪里来</p>
+  <div class="grid1">
+    <div class="card"><span class="num">01</span><h3>外部恶意攻击</h3><p>勒索病毒、钓鱼攻击、定向网络渗透、针对空管等关键系统的有组织攻击。</p></div>
+    <div class="card"><span class="num">02</span><h3>内部人为隐患</h3><p>违规操作、账号转借、权限滥用、数据随意拷贝、离岗不锁屏、保密意识不足。</p></div>
+    <div class="card"><span class="num">03</span><h3>供应链风险</h3><p>第三方服务商、外包运维、合作单位接入内网带来的越权访问、数据泄露与系统漏洞。</p></div>
+  </div>
+  <div class="stat"><b>70%</b><span>超七成信息安全事件源于内部疏忽或社会工程学攻击，而非高技术黑客入侵。</span></div>
+  <p class="small">行业参考数据</p>
+</section>
+
+<section id="s8" class="alt">
+  <span class="kick">风险篇 02</span>
+  <h2>钓鱼攻击与社会工程学</h2>
+  <p class="lead">高频风险 ①</p>
+  <div class="grid1">
+    <div class="card"><h3>钓鱼邮件</h3><p>伪装成「民航局安全检查通知」「航司系统升级补丁」「航班延误补贴」。诱导点击链接、输入工号密码、运行带毒附件。</p></div>
+    <div class="card"><h3>社工诈骗</h3><p>假冒运维、总部管理人员，通过电话或企业微信，索要系统账号、安保信息、内部通讯录。他越像「内部人」，越要核实。</p></div>
+    <div class="card"><h3>介质钓鱼</h3><p>在办公区、机房门口丢弃带「航班调整表」「安保培训资料」标签的带毒 U 盘，诱导员工插入工作电脑。</p></div>
+  </div>
+  <div class="takeaway"><b>共同危害：</b>账号被盗 → 内网被渗透 → 系统被植入勒索病毒，直接威胁运行系统安全。</div>
+</section>
+
+<section id="s9">
+  <span class="kick">风险篇 03</span>
+  <h2>终端与网络违规使用风险</h2>
+  <p class="lead">高频风险 ② · 一线岗位最常见</p>
+  <div class="rows">
+    <div class="row"><span class="n">01</span><div><h3>私装软件与不明网络</h3><p>私装软件、连不明公共 WiFi、插私人 U 盘与移动硬盘，病毒木马随之进入内网。</p></div></div>
+    <div class="row"><span class="n">02</span><div><h3>弱密码与账号转借</h3><p>弱密码、多系统共用密码、密码贴在显示器或工位、账号转借同事使用。</p></div></div>
+    <div class="row"><span class="n">03</span><div><h3>离岗不锁屏</h3><p>无关人员可随意操作离港、安检、维修系统，恶意篡改数据。</p></div></div>
+    <div class="row"><span class="n">04</span><div><h3>私人设备混用</h3><p>私人手机连接办公电脑充电、传输文件，个人设备被入侵后连带感染工作终端。</p></div></div>
+    <div class="row"><span class="n">05</span><div><h3>越界联网</h3><p>私自搭建网络热点、绕过防火墙访问违规网站，突破网络安全边界。</p></div></div>
+  </div>
+</section>
+
+<section id="s10" class="alt">
+  <span class="kick">风险篇 04</span>
+  <h2>旅客敏感信息泄露风险</h2>
+  <p class="lead">高频风险 ③ · 按岗位分布</p>
+  <div class="rows">
+    <div class="row"><span class="n">01</span><div><h3>值机 / 票务</h3><p>违规截屏旅客身份信息、行程单，随意发微信群、朋友圈。</p></div></div>
+    <div class="row"><span class="n">02</span><div><h3>安检 / 服务</h3><p>超出工作需要查询旅客信息，帮亲友查询他人航班行程与身份信息。</p></div></div>
+    <div class="row"><span class="n">03</span><div><h3>数据处理</h3><p>未经审批批量导出旅客手机号、身份证号，通过私人邮箱或微信传输。</p></div></div>
+    <div class="row"><span class="n">04</span><div><h3>纸质单据</h3><p>登机牌、行李条等含旅客信息的单据直接扔垃圾桶，未做粉碎处理。</p></div></div>
+    <div class="row"><span class="n">05</span><div><h3>对外沟通</h3><p>向自称公安、记者、客服的不明人员，私自提供航班、座位、联系方式。</p></div></div>
+  </div>
+</section>
+
+<section id="s11">
+  <span class="kick">风险篇 05</span>
+  <h2>生产运行系统违规操作风险</h2>
+  <p class="lead">高频风险 ④ · 直接关联飞行与运行安全</p>
+  <div class="rows">
+    <div class="row"><span class="n">01</span><div><h3>运维 / 技术</h3><p>未走审批私自修改配置、远程接入生产系统、用测试账号操作正式环境。</p></div></div>
+    <div class="row"><span class="n">02</span><div><h3>机务 / 调度</h3><p>冒用他人账号登录维修、调度系统，操作记录无法追溯，数据真实性被破坏。</p></div></div>
+    <div class="row"><span class="n">03</span><div><h3>账号权限</h3><p>调岗、离职后未及时回收系统权限，出现休眠账号被他人冒用。</p></div></div>
+    <div class="row"><span class="n">04</span><div><h3>系统补丁</h3><p>私自更新或回退生产补丁、随意插拔运维设备，引发宕机与数据异常。</p></div></div>
+    <div class="row"><span class="n">05</span><div><h3>终端使用</h3><p>在空管、离港等核心系统终端上处理私人事务、接入外部存储设备。</p></div></div>
+  </div>
+  <div class="takeaway"><b>一次违规的代价：</b>都可能直接导致航班延误、运行中断。</div>
+</section>
+
+<section id="s12" class="alt">
+  <span class="kick">风险篇 06</span>
+  <h2>第三方与供应链风险</h2>
+  <p class="lead">高频风险 ⑤ · 五个环节</p>
+  <div class="rows">
+    <div class="row"><span class="n">01</span><div><h3>外包运维接入</h3><p>接入内网不审批、不限权，操作无人监督，可随意访问核心数据。</p></div></div>
+    <div class="row"><span class="n">02</span><div><h3>合作单位索数</h3><p>索要旅客与运行数据不签保密协议、不做脱敏，直接全量提供。</p></div></div>
+    <div class="row"><span class="n">03</span><div><h3>采购设备</h3><p>软硬件未做安全检测，自带漏洞后门，接入内网即成攻击入口。</p></div></div>
+    <div class="row"><span class="n">04</span><div><h3>现场拍摄外传</h3><p>随意拍摄机房、指挥大厅与系统界面，照片外传泄露架构与部署。</p></div></div>
+    <div class="row"><span class="n">05</span><div><h3>到期未回收</h3><p>服务到期未回收第三方账号、未切断网络权限，留下持久隐患。</p></div></div>
+  </div>
+  <div class="takeaway"><b>一条链上的五件事：</b>接进来的人 · 给出去的权　送进来的货 · 带出去的图　留下的账号。</div>
+</section>
+
+<section id="s13">
+  <span class="kick">实操篇 01</span>
+  <h2>基础防护准则：全员通用「十不准」</h2>
+  <p class="lead">不分前后台，一律适用</p>
+  <div class="bans">
+    <div class="ban"><i>01</i><span>不准转借账号、共用密码</span></div>
+    <div class="ban"><i>02</i><span>不准用私人 U 盘连接工作电脑</span></div>
+    <div class="ban"><i>03</i><span>不准点击不明链接、运行不明附件</span></div>
+    <div class="ban"><i>04</i><span>不准装无关软件、浏览违规网站</span></div>
+    <div class="ban"><i>05</i><span>不准随意截屏、外传内部文件</span></div>
+    <div class="ban"><i>06</i><span>不准离岗不锁屏、无人值守</span></div>
+    <div class="ban"><i>07</i><span>不准私自把内网连接外网</span></div>
+    <div class="ban"><i>08</i><span>不准用私人邮箱微信传敏感数据</span></div>
+    <div class="ban"><i>09</i><span>不准私自让外部人员接入内网</span></div>
+    <div class="ban"><i>10</i><span>不准瞒报、迟报安全异常</span></div>
+  </div>
+</section>
+
+<section id="s14" class="alt">
+  <span class="kick">实操篇 02</span>
+  <h2>服务 / 值机 / 安检岗</h2>
+  <p class="lead">对应「旅客信息泄露」· 旅客信息的第一现场，也是泄露的第一现场。</p>
+  <div class="tags"><span>直面旅客一线</span><span>6 条动作</span></div>
+  <div class="rows" style="margin-top:14px">
+    <div class="row"><span class="n">01</span><div><p>账号本人专用，严禁代登录、代操作，离岗必须锁屏退出。</p></div></div>
+    <div class="row"><span class="n">02</span><div><p>仅在必需范围查询旅客信息，严禁人情查询、帮人追行程。</p></div></div>
+    <div class="row"><span class="n">03</span><div><p>身份证、登机牌、安检单据严禁私自拍照、截屏、外传。</p></div></div>
+    <div class="row"><span class="n">04</span><div><p>废弃含信息单据统一放入保密碎纸桶，不得随手丢弃。</p></div></div>
+    <div class="row"><span class="n">05</span><div><p>接到索要旅客信息的请求，严格走审批，拒绝私人渠道。</p></div></div>
+    <div class="row"><span class="n">06</span><div><p>发现系统异常、数据错乱、弹窗告警，立即停手并上报。</p></div></div>
+  </div>
+</section>
+
+<section id="s15">
+  <span class="kick">实操篇 03</span>
+  <h2>机务 / 运行 / 调度岗</h2>
+  <p class="lead">对应「生产系统违规」· 直接操作生产系统，一次误操作即影响航班。</p>
+  <div class="tags"><span>生产运行一线</span><span>6 条纪律</span></div>
+  <div class="rows" style="margin-top:14px">
+    <div class="row"><span class="n">01</span><div><p>核心生产系统账号专人专用，维修与调度指令全程留痕。</p></div></div>
+    <div class="row"><span class="n">02</span><div><p>运维设备与存储介质专用，严禁交叉连接个人设备。</p></div></div>
+    <div class="row"><span class="n">03</span><div><p>系统升级、配置修改、远程接入必须提前审批并做备份。</p></div></div>
+    <div class="row"><span class="n">04</span><div><p>禁止在生产指挥终端上充电或传输私人文件。</p></div></div>
+    <div class="row"><span class="n">05</span><div><p>严禁拍摄运行界面、指挥大厅、机房布局，外发须审核。</p></div></div>
+    <div class="row"><span class="n">06</span><div><p>出现卡顿、异常登录、数据篡改迹象，立即启动预案上报。</p></div></div>
+  </div>
+</section>
+
+<section id="s16" class="alt">
+  <span class="kick">实操篇 04</span>
+  <h2>技术 / 运维 / 管理岗</h2>
+  <p class="lead">对应「权限与供应链」· 掌握权限与外部入口，是后台最后一道闸。</p>
+  <div class="tags"><span>后台与管理</span><span>6 项职责</span></div>
+  <div class="rows" style="margin-top:14px">
+    <div class="row"><span class="n">01</span><div><p>权限全生命周期：入职最小开通、调岗及时变更、离职即回收。</p></div></div>
+    <div class="row"><span class="n">02</span><div><p>定期清理弱密码、扫描漏洞、更新补丁，核心系统离线备份。</p></div></div>
+    <div class="row"><span class="n">03</span><div><p>第三方接入执行审批、限权、审计、断权，全程留痕。</p></div></div>
+    <div class="row"><span class="n">04</span><div><p>数据外发必须脱敏，批量导出与对外提供须经审批。</p></div></div>
+    <div class="row"><span class="n">05</span><div><p>定期演练钓鱼与病毒告警，更新策略，排查异常访问。</p></div></div>
+    <div class="row"><span class="n">06</span><div><p>机房与核心网络区域严格门禁，禁止无关人员进入。</p></div></div>
+  </div>
+</section>
+
+<section id="s17">
+  <span class="kick">实操篇 05</span>
+  <h2>账号、数据与邮件防护</h2>
+  <p class="lead">基础安全技能 · 今天就能用上</p>
+  <div class="grid1">
+    <div class="card"><h3>账号密码</h3><p>8 位以上，字母＋数字＋符号，不同系统不重复，开启二次验证。</p></div>
+    <div class="card"><h3>邮件识别</h3><p>核对发件人官方域名，附件先沙箱检测；索要密码、验证码一律核实。</p></div>
+    <div class="card"><h3>数据传输</h3><p>敏感数据走企业加密通道，不用免费公共网盘，不用私人微信与邮箱。</p></div>
+    <div class="card"><h3>介质管理</h3><p>工作 U 盘统一加密登记；外来介质先杀毒、经安全检测再使用。</p></div>
+    <div class="card"><h3>手机安全</h3><p>工作群不聊涉密内容，不拍系统与安保区域。工作手机丢失，立即远程抹除并上报。</p></div>
+  </div>
+  <div class="takeaway">没有「干净的 U 盘」，只有「检测过的 U 盘」。<br>这五件事的共性：都不需要额外设备，只需要一个固定动作。做成习惯，就是个人层面的基本防护。</div>
+</section>
+
+<section id="s18" class="alt">
+  <span class="kick">应急篇</span>
+  <h2>出了问题，四步走完</h2>
+  <p class="lead">事件处置与上报闭环 · 先止损 · 保运行 · 再溯源</p>
+  <div class="rows">
+    <div class="row"><span class="n">01</span><div><h3>发现与止损（1 分钟内）</h3><p>发现异常：立即断网、不拔电、停止操作，保留现场。</p><p class="small">断网是为了断开攻击路径；不拔电是为了保住现场证据。</p></div></div>
+    <div class="row"><span class="n">02</span><div><h3>快速上报</h3><p>第一时间报本部门安全员与信息管理部门，严禁瞒报、迟报。</p><p class="small">不私自删病毒、不重装系统——保护现场比「自己修好」更重要。</p></div></div>
+    <div class="row"><span class="n">03</span><div><h3>研判与处置</h3><p>联合业务部门评估影响，优先保障空管、离港、安检切换备用方案。</p><p class="small">保运行优先：先让航班走得动，再谈追责与修补。</p></div></div>
+    <div class="row"><span class="n">04</span><div><h3>溯源与复盘</h3><p>排查源头、漏洞与责任人，完善制度与技术防护。</p><p class="small">每一起事件都要变成一次全员警示培训。</p></div></div>
+  </div>
+  <div class="takeaway"><b>上报说清六件事：</b>时间 · 岗位 · 终端编号 · 异常现象 · 已操作内容 · 影响范围</div>
+</section>
+
+<section id="s19">
+  <span class="kick">长效篇 01</span>
+  <h2>常见认知误区澄清</h2>
+  <p class="lead">把想法先掰正</p>
+  <div class="pairs">
+    <div class="pair"><div class="wrong">我只是基层员工，黑客不会攻击我</div><div class="right">基层账号正是进入内网与生产系统的入口，也是钓鱼最主要的目标。</div></div>
+    <div class="pair"><div class="wrong">只借账号用 5 分钟，不会出问题</div><div class="right">账号操作全程可追溯，一旦出问题，账号所有人承担首要责任。</div></div>
+    <div class="pair"><div class="wrong">查一下亲友航班，不传播就没事</div><div class="right">非工作需要查询个人信息，本身即违反个人信息保护法与行业规定。</div></div>
+    <div class="pair"><div class="wrong">出了问题偷偷解决，上报会被处罚</div><div class="right">早报早止损；瞒报导致风险扩大，影响航班运行将从重追责。</div></div>
+    <div class="pair"><div class="wrong">装了杀毒软件就万无一失</div><div class="right">技术只能挡住已知威胁，规范操作与安全意识才是最后一道防线。</div></div>
+  </div>
+</section>
+
+<section id="s20" class="ending">
+  <span class="kick">长效篇 02　收尾</span>
+  <h2>全员共筑民航信息安全防线</h2>
+  <p class="lead">信息安全没有旁观者，每个岗位都是第一道防线。守护数据安全，就是守护航班安全、旅客安全。</p>
+  <div class="takeaway"><b>行动倡议：</b>从每一次锁屏、每一次账号自查、每一次可疑邮件核实做起，把安全规范嵌进日常操作。</div>
+  <p class="claim">安全无小事 · 人人都是责任人</p>
+</section>
+
+<footer class="note">民航信息安全科普 · 全员培训　｜　内部培训资料 · 请勿外传</footer>
+</main>
+
+<div class="drawer" id="drawer">
+  <div class="panel" role="dialog" aria-label="目录">
+    <h4>跳到</h4>
+    <a href="#s1"><b>01</b><span>封面</span></a>
+    <a href="#s2"><b>02</b><span>目录</span></a>
+    <a href="#s3"><b>03</b><span>为什么民航是信息安全高敏感行业</span></a>
+    <a href="#s4"><b>04</b><span>我们到底要保护什么</span></a>
+    <a href="#s5"><b>05</b><span>安全判断标尺：CIA 三要素</span></a>
+    <a href="#s6"><b>06</b><span>必须遵守的法规与行业规章</span></a>
+    <a href="#s7"><b>07</b><span>三大风险源头</span></a>
+    <a href="#s8"><b>08</b><span>钓鱼攻击与社会工程学</span></a>
+    <a href="#s9"><b>09</b><span>终端与网络违规使用</span></a>
+    <a href="#s10"><b>10</b><span>旅客敏感信息泄露</span></a>
+    <a href="#s11"><b>11</b><span>生产运行系统违规操作</span></a>
+    <a href="#s12"><b>12</b><span>第三方与供应链风险</span></a>
+    <a href="#s13"><b>13</b><span>全员通用「十不准」</span></a>
+    <a href="#s14"><b>14</b><span>服务 / 值机 / 安检岗</span></a>
+    <a href="#s15"><b>15</b><span>机务 / 运行 / 调度岗</span></a>
+    <a href="#s16"><b>16</b><span>技术 / 运维 / 管理岗</span></a>
+    <a href="#s17"><b>17</b><span>账号、数据与邮件防护</span></a>
+    <a href="#s18"><b>18</b><span>事件处置四步</span></a>
+    <a href="#s19"><b>19</b><span>常见认知误区</span></a>
+    <a href="#s20"><b>20</b><span>收尾</span></a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var secs=[].slice.call(document.querySelectorAll('main > section'));
+  var total=secs.length, bar=document.getElementById('bar'), pg=document.getElementById('pg');
+  function pad(n){return n<10?'0'+n:''+n}
+  function onScroll(){
+    var h=document.documentElement;
+    var top=h.scrollTop||document.body.scrollTop;
+    var max=(h.scrollHeight-h.clientHeight)||1;
+    bar.style.width=Math.min(100,top/max*100)+'%';
+    var i=0;
+    for(var k=0;k<secs.length;k++){
+      if(secs[k].getBoundingClientRect().top<=90) i=k;
+    }
+    pg.textContent=pad(i+1)+' / '+pad(total);
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  onScroll();
+
+  var drawer=document.getElementById('drawer');
+  document.getElementById('tocBtn').onclick=function(){drawer.classList.add('on')};
+  drawer.onclick=function(e){
+    if(e.target===drawer||e.target.tagName==='A') drawer.classList.remove('on');
+  };
+
+  // 键盘左右没意义，这里用上下页
+  addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'){
+      var cur=0; secs.forEach(function(s,k){if(s.getBoundingClientRect().top<=90)cur=k});
+      if(cur<secs.length-1) secs[cur+1].scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp'){
+      var cur=0; secs.forEach(function(s,k){if(s.getBoundingClientRect().top<=90)cur=k});
+      if(cur>0) secs[cur-1].scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+})();
+</script>
+</body>
+</html>
